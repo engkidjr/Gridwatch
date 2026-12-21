@@ -1,0 +1,943 @@
+/* ==========================================================================
+   1. DESIGN TOKENS — OVERCAST SLATE & MIST ATMOSPHERE
+   ========================================================================== */
+:root {
+  --bg-sky-top: #8A97A4;
+  --bg-sky-mid: #687684;
+  --bg-horizon: #3E4852;
+  --bg-ground: #252C33;
+  --card-mist: rgba(255, 255, 255, 0.13);
+  --card-mist-strong: rgba(34, 42, 50, 0.58);
+  --card-border: rgba(255, 255, 255, 0.25);
+  --card-border-subtle: rgba(255, 255, 255, 0.16);
+  --input-mist: rgba(255, 255, 255, 0.16);
+  --input-border: rgba(255, 255, 255, 0.26);
+  --text-white: #FFFFFF;
+  --text-mist: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.62);
+  --btn-white-bg: #FFFFFF;
+  --btn-white-text: #2A343E;
+  --btn-white-hover: #F1F5F9;
+
+  /* Status Pill Colors (Soft Luminous Pastels on Dark Slate) */
+  --status-on-bg: rgba(16, 185, 129, 0.22);
+  --status-on-border: rgba(167, 243, 208, 0.45);
+  --status-on-text: #A7F3D0;
+
+  --status-low-bg: rgba(245, 158, 11, 0.22);
+  --status-low-border: rgba(253, 230, 138, 0.45);
+  --status-low-text: #FDE68A;
+
+  --status-out-bg: rgba(239, 68, 68, 0.24);
+  --status-out-border: rgba(254, 202, 202, 0.45);
+  --status-out-text: #FECACA;
+}
+
+/* ==========================================================================
+   2. RESET & ATMOSPHERIC BACKGROUND CANVAS
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-white);
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--bg-sky-top) 0%,
+    var(--bg-sky-mid) 58%,
+    var(--bg-horizon) 88%,
+    var(--bg-ground) 100%
+  );
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+}
+
+/* Fixed SVG Scenic Layer: Pylon, Power Lines & Geometric Wire-Mesh Constellation */
+.atmosphere-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.atmosphere-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Radial mist vignette behind center content for legibility */
+.mist-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(46, 56, 66, 0.42) 0%,
+    rgba(37, 44, 51, 0.22) 55%,
+    rgba(28, 34, 40, 0.48) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.app-layer {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   3. SHARED FROSTED-MIST CARDS, INPUTS & BUTTONS
+   ========================================================================== */
+.mist-card {
+  background: var(--card-mist);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 45px rgba(18, 24, 30, 0.22);
+}
+
+.mist-card-dark {
+  background: var(--card-mist-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 45px rgba(18, 24, 30, 0.28);
+}
+
+.wide-title {
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-white);
+}
+
+.section-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-mist);
+}
+
+.mist-input,
+.mist-select,
+.mist-textarea {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  background: var(--input-mist);
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mist-input::placeholder,
+.mist-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.mist-input:focus,
+.mist-select:focus,
+.mist-textarea:focus {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.mist-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  padding-right: 2.2rem;
+}
+
+.mist-select option {
+  background-color: #2A343E;
+  color: #FFFFFF;
+}
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--btn-white-bg);
+  color: var(--btn-white-text);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.btn-white:hover {
+  background: var(--btn-white-hover);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.btn-white:active {
+  transform: scale(0.985);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.btn-ghost.active {
+  background: var(--btn-white-bg);
+  color: var(--btn-white-text);
+  border-color: var(--btn-white-bg);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   4. VIEW 1: LOGIN & REGISTRATION SCREEN (MATCHING REFERENCE IMAGE)
+   ========================================================================== */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 410px;
+  text-align: center;
+}
+
+.prism-emblem {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  opacity: 0.92;
+}
+
+.login-brand {
+  font-size: 2.35rem;
+  font-weight: 300;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  margin-right: -0.34em;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.login-subbrand {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-mist);
+  margin-top: 0.45rem;
+  margin-bottom: 1.85rem;
+}
+
+.login-form-group {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.login-form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-white);
+  margin-bottom: 0.4rem;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-mist);
+  font-family: inherit;
+  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: #FFFFFF;
+}
+
+.login-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  margin-bottom: 1.2rem;
+}
+
+.text-link {
+  color: var(--text-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.text-link:hover {
+  opacity: 0.85;
+}
+
+.login-switch-prompt {
+  margin-top: 1.15rem;
+  font-size: 0.82rem;
+  color: var(--text-mist);
+}
+
+.divider-optional {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.35rem 0 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.divider-optional::before,
+.divider-optional::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.quick-demo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.reg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   5. VIEW 2: POST-LOGIN DASHBOARD SHELL & TOP NAVIGATION BAR
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(34, 42, 50, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 0.75rem 1.5rem;
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.nav-brand-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-mist);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-tab.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-area-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.78rem;
+  color: #FFFFFF;
+}
+
+.role-badge {
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #252C33;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Main Container */
+.dashboard-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 3.5rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page-header h2 {
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.page-header p {
+  font-size: 0.875rem;
+  color: var(--text-mist);
+  margin-top: 0.3rem;
+}
+
+/* ==========================================================================
+   6. TAB 1: LIVE FEED (TWO-COLUMN LAYOUT)
+   ========================================================================== */
+.feed-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card-pad {
+  padding: 1.35rem;
+}
+
+/* Area Consensus Summary Card */
+.summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.summary-area-name {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.summary-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--card-border-subtle);
+}
+
+.mini-stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mini-stat-val {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+/* Status Toggle Pills in Form */
+.status-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+
+.status-opt {
+  padding: 0.55rem 0.35rem;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-mist);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-opt.selected[data-status="Power On"] {
+  background: var(--status-on-bg);
+  border-color: var(--status-on-border);
+  color: var(--status-on-text);
+}
+
+.status-opt.selected[data-status="Low Voltage"] {
+  background: var(--status-low-bg);
+  border-color: var(--status-low-border);
+  color: var(--status-low-text);
+}
+
+.status-opt.selected[data-status="Outage"] {
+  background: var(--status-out-bg);
+  border-color: var(--status-out-border);
+  color: var(--status-out-text);
+}
+
+/* Filter Bar */
+.filter-bar {
+  padding: 1rem 1.2rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+/* Status Badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill.on {
+  background: var(--status-on-bg);
+  border: 1px solid var(--status-on-border);
+  color: var(--status-on-text);
+}
+
+.status-pill.low {
+  background: var(--status-low-bg);
+  border: 1px solid var(--status-low-border);
+  color: var(--status-low-text);
+}
+
+.status-pill.outage {
+  background: var(--status-out-bg);
+  border: 1px solid var(--status-out-border);
+  color: var(--status-out-text);
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.58rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Feed Report Cards */
+.reports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.report-card {
+  padding: 1.25rem 1.35rem;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.report-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.report-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.report-area {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.report-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.report-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.report-notes {
+  font-size: 0.9rem;
+  color: var(--text-mist);
+  margin-bottom: 1rem;
+}
+
+.report-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--card-border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.upvote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upvote-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.upvote-btn.upvoted {
+  background: #FFFFFF;
+  color: #252C33;
+  border-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   7. TAB 2: TIPS & OFFICIAL ADVISORIES
+   ========================================================================== */
+.advisory-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.advisory-card {
+  padding: 1.25rem;
+  border-left: 4px solid #FFFFFF;
+}
+
+.category-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.1rem;
+}
+
+.tip-card {
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tip-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tip-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+.bookmark-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--card-border);
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bookmark-btn.saved {
+  background: #FFFFFF;
+  color: #252C33;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   8. TAB 3: MY PROFILE
+   ========================================================================== */
+.profile-wrap {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   9. TAB 4: ADMIN MODERATION & INSIGHTS
+   ========================================================================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  padding: 1.35rem;
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 2.15rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  margin: 0.35rem 0;
+}
+
+.admin-split {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.mod-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--card-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mod-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.mod-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.btn-danger-ghost {
+  padding: 0.42rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid rgba(254, 202, 202, 0.45);
+  background: rgba(239, 68, 68, 0.2);
+  color: #FECACA;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger-ghost:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 99;
+  padding: 0.85rem 1.2rem;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #252C33;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: all 0.28s ease;
+}
+
+.toast-msg.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 920px) {
+  .feed-grid,
+  .admin-split {
+    grid-template-columns: 1fr;
+  }
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .metrics-grid,
+  .reg-grid,
+  .quick-demo-row {
+    grid-template-columns: 1fr;
+  }
+  .login-brand {
+    font-size: 1.85rem;
+    letter-spacing: 0.26em;
+  }
+  .topbar {
+    padding: 0.75rem 1rem;
+  }
+}
