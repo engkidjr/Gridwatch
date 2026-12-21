@@ -365,6 +365,10 @@
       window.location.href = 'index.html';
       return;
     }
+    if (document.getElementById('adminModerationList') && currentUser.role !== 'admin') {
+      window.location.href = 'feed.html';
+      return;
+    }
     syncUserUI();
     renderAll();
     loadLivePageData();
@@ -565,7 +569,11 @@
       });
       currentUser = { ...currentUser, ...data.user };
       localStorage.setItem('gridwatch_user', JSON.stringify(currentUser));
-      syncUserUI();
+      if (document.getElementById('adminModerationList') && currentUser.role !== 'admin') {
+      window.location.href = 'feed.html';
+      return;
+    }
+    syncUserUI();
       showToast('Location and backup profile updated.');
     } catch (err) {
       showToast(err.message || 'Failed to update profile.');
