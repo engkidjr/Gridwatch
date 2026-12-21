@@ -12,7 +12,7 @@ This repository contains the **Frontend** (HTML, CSS, JavaScript) designed for d
 ## Deployment Links
 
 - **Frontend (GitHub Pages):** `https://engkidjr.github.io/Gridwatch/`
-- **Backend API (Render):** `https://<your-render-service>.onrender.com/api`
+- **Backend API (Render):** `https://gridbackend-us31.onrender.com/api`
 - **Backend Repository:** `https://github.com/engkidjr/GridBackend`
 
 > Configure your deployed Render API URL in `config.js` (`API_BASE_URL`).
