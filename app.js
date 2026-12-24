@@ -1,21 +1,21 @@
 (function () {
-  /* ======================================================================
-     0. RENDER BACKEND API CLIENT
-     Configure API_BASE_URL in config.js
-     Expected endpoints:
-       POST   /auth/login            -> { token, user }
-       POST   /auth/register         -> { token, user }
-       GET    /reports               -> [report, ...]
-       POST   /reports               -> report
-       POST   /reports/:id/upvote    -> report
-       PATCH  /reports/:id/verify    -> report
-       DELETE /reports/:id           -> { ok: true }
-       GET    /tips                  -> [tip, ...]
-       PATCH  /tips/:id/bookmark     -> tip
-       GET    /advisories            -> [advisory, ...]
-       POST   /advisories            -> advisory
-       PATCH  /profile               -> user
-     ====================================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   const API_CONFIG = window.GRIDWATCH_CONFIG || { API_BASE_URL: '' };
 
   async function apiFetch(endpoint, options = {}) {
@@ -42,7 +42,7 @@
         const errBody = await response.json();
         message = errBody.message || errBody.error || message;
       } catch {
-        // Use default HTTP status message
+
       }
       throw new Error(message);
     }
@@ -51,9 +51,9 @@
     return response.json();
   }
 
-  /* ======================================================================
-     1. APPLICATION STATE (LOADED FROM BACKEND API)
-     ====================================================================== */
+
+
+
   let currentUser = {
     name: '',
     email: '',
@@ -71,9 +71,9 @@
   let advisories = [];
   let tips = [];
 
-  /* ======================================================================
-     2. DOM REFERENCES
-     ====================================================================== */
+
+
+
   const authView = document.getElementById('authView');
   const dashboardView = document.getElementById('dashboardView');
   const loginForm = document.getElementById('loginForm');
@@ -81,9 +81,9 @@
   const authSubtitle = document.getElementById('authSubtitle');
   const toastBanner = document.getElementById('toastBanner');
 
-  /* ======================================================================
-     3. HELPER FUNCTIONS
-     ====================================================================== */
+
+
+
   function showToast(msg) {
     toastBanner.textContent = msg;
     toastBanner.classList.add('show');
@@ -153,9 +153,9 @@
     });
   }
 
-  /* ======================================================================
-     4. RENDER FUNCTIONS (FEED, AREA SUMMARY, TIPS, ADMIN)
-     ====================================================================== */
+
+
+
   function renderAreaSummary() {
     const areaReports = reports.filter(
       (r) => r.area.toLowerCase().includes(currentUser.area.toLowerCase()) && r.minutesAgo <= 1440
@@ -295,20 +295,6 @@
       )
       .join('');
 
-    const advList = document.getElementById('adminAdvisoriesList');
-    if (advList) {
-      advList.innerHTML = advisories.map((a) => `
-        <div class="mod-item">
-          <div style="flex: 1; min-width: 160px;">
-            <div style="font-weight: 600; font-size: 0.88rem;">${a.title}</div>
-            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem;">${a.date}</div>
-          </div>
-          <div class="mod-actions">
-            <button type="button" class="btn-ghost" data-edit-adv-id="${a.id}">Edit</button>
-          </div>
-        </div>
-      `).join('');
-    }
   }
 
   function renderAdminPanel() {
@@ -343,6 +329,21 @@
       `
       )
       .join('');
+
+    const advList = document.getElementById('adminAdvisoriesList');
+    if (advList) {
+      advList.innerHTML = advisories.map((a) => `
+        <div class="mod-item">
+          <div style="flex: 1; min-width: 160px;">
+            <div style="font-weight: 600; font-size: 0.88rem;">${a.title}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem;">${a.date}</div>
+          </div>
+          <div class="mod-actions">
+            <button type="button" class="btn-ghost" data-edit-adv-id="${a.id}">Edit</button>
+          </div>
+        </div>
+      `).join('');
+    }
   }
 
   function renderAll() {
@@ -409,10 +410,10 @@
     }
   }
 
-  /* ======================================================================
-     5. EVENT LISTENERS
-     ====================================================================== */
-  // Auth view toggles
+
+
+
+
   document.getElementById('showRegisterBtn')?.addEventListener('click', () => {
     loginForm.classList.add('hidden');
     registerForm.classList.remove('hidden');
@@ -481,7 +482,7 @@
 
 
 
-  // Status Selector Pills in Post Form
+
   document.querySelectorAll('.status-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.status-opt').forEach((b) => b.classList.remove('selected'));
@@ -490,7 +491,7 @@
     });
   });
 
-  // Submit New Power Status Report
+
   document.getElementById('postReportForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const area = document.getElementById('reportAreaInput').value.trim();
@@ -510,12 +511,12 @@
     }
   });
 
-  // Search & Filter Listeners
+
   document.getElementById('searchAreaInput')?.addEventListener('input', renderFeed);
   document.getElementById('filterStatusSelect')?.addEventListener('change', renderFeed);
   document.getElementById('sortRecencySelect')?.addEventListener('change', renderFeed);
 
-  // Upvote Delegation
+
   document.getElementById('reportsListContainer')?.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-upvote-id]');
     if (!btn) return;
@@ -532,7 +533,7 @@
     }
   });
 
-  // Tips Category Filters & Bookmarking
+
   document.getElementById('tipCategoryFilters')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-cat]');
     if (!btn) return;
@@ -556,7 +557,7 @@
     }
   });
 
-  // Edit Profile Form
+
   document.getElementById('editProfileForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('profileNameInput').value.trim() || currentUser.name;
@@ -580,7 +581,7 @@
     }
   });
 
-  // Admin Moderation Actions
+
   document.getElementById('adminModerationList')?.addEventListener('click', async (e) => {
     const verifyBtn = e.target.closest('[data-verify-id]');
     const deleteBtn = e.target.closest('[data-delete-id]');
@@ -640,7 +641,7 @@
     document.getElementById('advTitleInput').focus();
   });
 
-  // Publish or Edit Official Advisory
+
   document.getElementById('publishAdvisoryForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const title = document.getElementById('advTitleInput').value.trim();

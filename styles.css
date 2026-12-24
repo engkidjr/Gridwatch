@@ -1,6 +1,3 @@
-/* ==========================================================================
-   1. DESIGN TOKENS — OVERCAST SLATE & MIST ATMOSPHERE
-   ========================================================================== */
 :root {
   --bg-sky-top: #8A97A4;
   --bg-sky-mid: #687684;
@@ -19,7 +16,6 @@
   --btn-white-text: #2A343E;
   --btn-white-hover: #F1F5F9;
 
-  /* Status Pill Colors (Soft Luminous Pastels on Dark Slate) */
   --status-on-bg: rgba(16, 185, 129, 0.22);
   --status-on-border: rgba(167, 243, 208, 0.45);
   --status-on-text: #A7F3D0;
@@ -33,9 +29,6 @@
   --status-out-text: #FECACA;
 }
 
-/* ==========================================================================
-   2. RESET & ATMOSPHERIC BACKGROUND CANVAS
-   ========================================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -59,7 +52,6 @@ body {
   line-height: 1.5;
 }
 
-/* Fixed SVG Scenic Layer: Pylon, Power Lines & Geometric Wire-Mesh Constellation */
 .atmosphere-canvas {
   position: fixed;
   inset: 0;
@@ -76,7 +68,6 @@ body {
   display: block;
 }
 
-/* Radial mist vignette behind center content for legibility */
 .mist-vignette {
   position: fixed;
   inset: 0;
@@ -100,9 +91,6 @@ body {
   display: none !important;
 }
 
-/* ==========================================================================
-   3. SHARED FROSTED-MIST CARDS, INPUTS & BUTTONS
-   ========================================================================== */
 .mist-card {
   background: var(--card-mist);
   backdrop-filter: blur(18px);
@@ -235,9 +223,6 @@ body {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   4. VIEW 1: LOGIN & REGISTRATION SCREEN (MATCHING REFERENCE IMAGE)
-   ========================================================================== */
 .login-screen {
   min-height: 100vh;
   display: flex;
@@ -377,9 +362,6 @@ body {
   gap: 0.75rem;
 }
 
-/* ==========================================================================
-   5. VIEW 2: POST-LOGIN DASHBOARD SHELL & TOP NAVIGATION BAR
-   ========================================================================== */
 .topbar {
   position: sticky;
   top: 0;
@@ -478,7 +460,6 @@ body {
   text-transform: uppercase;
 }
 
-/* Main Container */
 .dashboard-main {
   max-width: 1240px;
   margin: 0 auto;
@@ -507,9 +488,6 @@ body {
   margin-top: 0.3rem;
 }
 
-/* ==========================================================================
-   6. TAB 1: LIVE FEED (TWO-COLUMN LAYOUT)
-   ========================================================================== */
 .feed-grid {
   display: grid;
   grid-template-columns: 350px 1fr;
@@ -527,7 +505,6 @@ body {
   padding: 1.35rem;
 }
 
-/* Area Consensus Summary Card */
 .summary-header {
   display: flex;
   align-items: center;
@@ -563,7 +540,6 @@ body {
   margin-top: 0.15rem;
 }
 
-/* Status Toggle Pills in Form */
 .status-selector {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -602,7 +578,6 @@ body {
   color: var(--status-out-text);
 }
 
-/* Filter Bar */
 .filter-bar {
   padding: 1rem 1.2rem;
   display: grid;
@@ -611,7 +586,6 @@ body {
   margin-bottom: 1.15rem;
 }
 
-/* Status Badges */
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -662,7 +636,6 @@ body {
   font-weight: 600;
 }
 
-/* Feed Report Cards */
 .reports-list {
   display: flex;
   flex-direction: column;
@@ -747,9 +720,6 @@ body {
   border-color: #FFFFFF;
 }
 
-/* ==========================================================================
-   7. TAB 2: TIPS & OFFICIAL ADVISORIES
-   ========================================================================== */
 .advisory-banner-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -818,17 +788,11 @@ body {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   8. TAB 3: MY PROFILE
-   ========================================================================== */
 .profile-wrap {
   max-width: 540px;
   margin: 0 auto;
 }
 
-/* ==========================================================================
-   9. TAB 4: ADMIN MODERATION & INSIGHTS
-   ========================================================================== */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -891,7 +855,6 @@ body {
   background: rgba(239, 68, 68, 0.35);
 }
 
-/* Toast Notification */
 .toast-msg {
   position: fixed;
   bottom: 1.5rem;
@@ -914,9 +877,6 @@ body {
   opacity: 1;
 }
 
-/* ==========================================================================
-   10. RESPONSIVE BREAKPOINTS
-   ========================================================================== */
 @media (max-width: 920px) {
   .feed-grid,
   .admin-split {
